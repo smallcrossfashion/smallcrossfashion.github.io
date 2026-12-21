@@ -407,7 +407,7 @@
   <section class="hero">
     <img class="hero-emblem" src="emblem.png" alt="Small Cross Fashion cross mark" />
     <h1>SMALL CROSS FASHION</h1>
-    <p>Ringer Tee, Hoodie, Wall Flag &amp; Emblem Stickers</p>
+    <p>Ringer Tee, Hoodie, Bloodline Denim Jeans, Wall Flag &amp; Emblem Stickers</p>
   </section>
 
   <div class="filter-bar" role="group" aria-label="Filter items by category">
@@ -454,6 +454,27 @@
           <option value="XL">Size: XL</option>
         </select>
         <button class="add-btn" id="addHoodieBtn" type="button">Add to Bag</button>
+      </div>
+    </article>
+
+    <article class="product-card" data-category="clothing">
+      <div>
+        <span class="product-tag">Clothing</span>
+        <div class="product-media">
+          <img src="bloodline-jeans.jpg" alt="Bloodline Denim Jeans" />
+        </div>
+        <div class="product-title">BLOODLINE DENIM JEANS</div>
+        <div class="product-price">$49.99</div>
+      </div>
+      <div class="controls-row">
+        <select class="size-select" id="jeansSize" aria-label="Bloodline Denim Jeans waist size">
+          <option value="28">Waist: 28</option>
+          <option value="30">Waist: 30</option>
+          <option value="32" selected>Waist: 32</option>
+          <option value="34">Waist: 34</option>
+          <option value="36">Waist: 36</option>
+        </select>
+        <button class="add-btn" id="addJeansBtn" type="button">Add to Bag</button>
       </div>
     </article>
 
@@ -514,7 +535,7 @@
       </div>
       <div>
         <strong>Catalog</strong>
-        Ringer tee, hoodie, sticker pack, and room wall banner with live bag tracking.
+        Ringer tee, hoodie, Bloodline denim jeans, sticker pack, and room wall banner with live bag tracking.
       </div>
       <div>
         <strong>Hosting</strong>
@@ -581,6 +602,10 @@
 
     document.getElementById("addHoodieBtn").addEventListener("click", () => {
       addItem("Small Cross Hoodie", document.getElementById("hoodieSize").value, 29.99);
+    });
+
+    document.getElementById("addJeansBtn").addEventListener("click", () => {
+      addItem("Bloodline Denim Jeans", `Waist ${document.getElementById("jeansSize").value}`, 49.99);
     });
 
     document.getElementById("addStickerBtn").addEventListener("click", () => {
