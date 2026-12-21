@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMALL CROSS FASHION — Official Drop</title>
+  <!-- Optional: Paste your Google Search Console HTML tag right below inside <head> -->
+  <style>
+    :root {
+      --bg: #ffffff;
+      --ink: #111111;
+      --muted: #555555;
+      --crimson: #a80000;
+      --card-bg: #fafafa;
+      --border: #e5e5e5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px;
+      border-bottom: 1px solid var(--border);
+      background: var(--bg);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .brand-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 0.9rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .brand-left img {
+      width: 24px;
+      height: 24px;
+      object-fit: contain;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .bag-btn {
+      background: var(--ink);
+      color: #ffffff;
+      border: none;
+      border-radius: 6px;
+      padding: 8px 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .hero {
+      text-align: center;
+      padding: 44px 20px 18px;
+    }
+
+    .hero h1 {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: clamp(2.1rem, 5vw, 3.2rem);
+      color: var(--crimson);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.05;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .catalog {
+      max-width: 960px;
+      margin: 24px auto 64px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 36px;
+      align-items: start;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-align: left;
+    }
+
+    .product-media {
+      background: #ffffff;
+      border-radius: 8px;
+      padding: 14px;
+      height: 330px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .product-media img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .product-title {
+      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
+      font-size: 1.25rem;
+      color: var(--crimson);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+    }
+
+    .product-price {
+      font-weight: 800;
+      font-size: 1rem;
+      color: var(--crimson);
+      margin-top: 4px;
+      margin-bottom: 14px;
+    }
+
+    .controls-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    select.size-select {
+      padding: 9px 10px;
+      border-radius: 6px;
+      border: 1px solid #cccccc;
+      background: #ffffff;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .add-btn {
+      flex: 1;
+      min-width: 130px;
+      padding: 10px 14px;
+      border-radius: 6px;
+      border: none;
+      background: var(--ink);
+      color: #ffffff;
+      font-weight: 700;
+      font-size: 0.85rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    .add-btn:hover {
+      background: var(--crimson);
+    }
+
+    .bag-bar {
+      max-width: 960px;
+      margin: 0 auto 72px;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--card-bg);
+    }
+
+    .bag-bar h2 {
+      font-size: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 10px;
+    }
+
+    .bag-items {
+      list-style: none;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 12px;
+    }
+
+    .bag-items li {
+      padding: 4px 0;
+      border-bottom: 1px dashed #dddddd;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .bag-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 800;
+      font-size: 0.95rem;
+    }
+
+    .clear-btn {
+      background: transparent;
+      border: 1px solid #bbbbbb;
+      border-radius: 6px;
+      padding: 6px 12px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-left">
+      <img src="shirtfront.png" alt="Small Cross Fashion mark" />
+      <span>SMALL CROSS FASHION</span>
+    </div>
+    <div class="nav-actions">
+      <button class="bag-btn" id="scrollBagBtn" type="button">Bag (<span id="bagCount">0</span>)</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h1>SMALL CROSS FASHION</h1>
+    <p>Ringer Tee &amp; Cross Emblem Hoodie</p>
+  </section>
+
+  <main class="catalog">
+    <article class="product-card">
+      <div class="product-media">
+        <img src="shirtfront.png" alt="Small Cross Ringer Tee" />
+      </div>
+      <div class="product-title">SMALL CROSS RINGER TEE</div>
+      <div class="product-price">$19.99</div>
+      <div class="controls-row">
+        <select class="size-select" id="teeSize" aria-label="Ringer Tee size">
+          <option value="S">Size: S</option>
+          <option value="M" selected>Size: M</option>
+          <option value="L">Size: L</option>
+          <option value="XL">Size: XL</option>
+        </select>
+        <button class="add-btn" id="addTeeBtn" type="button">Add to Bag</button>
+      </div>
+    </article>
+
+    <article class="product-card">
+      <div class="product-media">
+        <img src="hoodie.png" alt="Small Cross Hoodie" />
+      </div>
+      <div class="product-title">SMALL CROSS HOODIE</div>
+      <div class="product-price">$29.99</div>
+      <div class="controls-row">
+        <select class="size-select" id="hoodieSize" aria-label="Hoodie size">
+          <option value="S">Size: S</option>
+          <option value="M" selected>Size: M</option>
+          <option value="L">Size: L</option>
+          <option value="XL">Size: XL</option>
+        </select>
+        <button class="add-btn" id="addHoodieBtn" type="button">Add to Bag</button>
+      </div>
+    </article>
+  </main>
+
+  <section class="bag-bar" id="bagSection">
+    <h2>Selected Items</h2>
+    <ul class="bag-items" id="bagList">
+      <li><span>No items selected yet.</span><span>$0.00</span></li>
+    </ul>
+    <div class="bag-footer">
+      <span>Total: <span id="bagTotal">$0.00</span></span>
+      <button class="clear-btn" id="clearBagBtn" type="button">Clear Bag</button>
+    </div>
+  </section>
+
+  <script>
+    const bag = [];
+    const bagCountEl = document.getElementById("bagCount");
+    const bagListEl = document.getElementById("bagList");
+    const bagTotalEl = document.getElementById("bagTotal");
+
+    function renderBag() {
+      bagCountEl.textContent = String(bag.length);
+      if (bag.length === 0) {
+        bagListEl.innerHTML = '<li><span>No items selected yet.</span><span>$0.00</span></li>';
+        bagTotalEl.textContent = "$0.00";
+        return;
+      }
+
+      let total = 0;
+      bagListEl.innerHTML = "";
+      bag.forEach((item) => {
+        total += item.price;
+        const li = document.createElement("li");
+        li.innerHTML = `<span>${item.name} (${item.size})</span><span>$${item.price.toFixed(2)}</span>`;
+        bagListEl.appendChild(li);
+      });
+      bagTotalEl.textContent = `$${total.toFixed(2)}`;
+    }
+
+    document.getElementById("addTeeBtn").addEventListener("click", () => {
+      const size = document.getElementById("teeSize").value;
+      bag.push({ name: "Small Cross Ringer Tee", size, price: 19.99 });
+      renderBag();
+    });
+
+    document.getElementById("addHoodieBtn").addEventListener("click", () => {
+      const size = document.getElementById("hoodieSize").value;
+      bag.push({ name: "Small Cross Hoodie", size, price: 29.99 });
+      renderBag();
+    });
+
+    document.getElementById("clearBagBtn").addEventListener("click", () => {
+      bag.length = 0;
+      renderBag();
+    });
+
+    document.getElementById("scrollBagBtn").addEventListener("click", () => {
+      document.getElementById("bagSection").scrollIntoView({ behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
