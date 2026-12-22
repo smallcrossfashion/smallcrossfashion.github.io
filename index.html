@@ -1,52 +1,56 @@
-<!-- SMALL CROSS — 10/10 Doodle & Theme Switcher Overlay -->
+<!-- SMALL CROSS — Fixed High-Contrast Doodle & Theme Switcher Overlay -->
 <style>
   :root {
-    --sc-ink: #ffffff;
+    --sc-ink: #111111;
     --sc-accent: #dc143c;
     --sc-bg-tint: rgba(0, 0, 0, 0);
-    --sc-glow: 0 0 8px rgba(220, 20, 60, 0.35);
-    --sc-panel-bg: rgba(12, 12, 12, 0.92);
+    --sc-glow: 0 0 6px rgba(220, 20, 60, 0.25);
+    --sc-panel-bg: rgba(14, 14, 16, 0.95);
     --sc-panel-border: rgba(255, 255, 255, 0.16);
-    --sc-text: #f4f4f4;
+    --sc-text: #f5f5f5;
   }
 
-  /* Theme overrides */
+  /* Original (Small Cross) — crisp dark ink + crimson crosses on white/light pages */
   body[data-sc-theme="original"] {
-    --sc-ink: #f5f5f5;
+    --sc-ink: #111111;
     --sc-accent: #dc143c;
     --sc-bg-tint: rgba(0, 0, 0, 0);
-    --sc-glow: 0 0 10px rgba(220, 20, 60, 0.45);
-  }
-  body[data-sc-theme="aliens"] {
-    --sc-ink: #b8ffcb;
-    --sc-accent: #39ff14;
-    --sc-bg-tint: rgba(10, 38, 18, 0.18);
-    --sc-glow: 0 0 12px rgba(57, 255, 20, 0.55);
-  }
-  body[data-sc-theme="summer"] {
-    --sc-ink: #fff4b8;
-    --sc-accent: #ff6b35;
-    --sc-bg-tint: rgba(255, 165, 60, 0.10);
-    --sc-glow: 0 0 12px rgba(255, 107, 53, 0.45);
-  }
-  body[data-sc-theme="christmas"] {
-    --sc-ink: #eef6ff;
-    --sc-accent: #e63946;
-    --sc-bg-tint: rgba(15, 55, 35, 0.16);
-    --sc-glow: 0 0 12px rgba(230, 57, 70, 0.5);
+    --sc-glow: 0 0 6px rgba(220, 20, 60, 0.28);
   }
 
-  /* Subtle screen tint per theme */
+  /* Aliens — dark forest/emerald ink + neon green accent */
+  body[data-sc-theme="aliens"] {
+    --sc-ink: #0f3d1e;
+    --sc-accent: #16a34a;
+    --sc-bg-tint: rgba(22, 163, 74, 0.06);
+    --sc-glow: 0 0 8px rgba(22, 163, 74, 0.35);
+  }
+
+  /* Summer — deep burnt-orange/brown ink + warm coral/gold accent */
+  body[data-sc-theme="summer"] {
+    --sc-ink: #2b1810;
+    --sc-accent: #ea580c;
+    --sc-bg-tint: rgba(251, 191, 36, 0.08);
+    --sc-glow: 0 0 8px rgba(234, 88, 12, 0.3);
+  }
+
+  /* Christmas — pine green/navy ink + festive red accent */
+  body[data-sc-theme="christmas"] {
+    --sc-ink: #143624;
+    --sc-accent: #dc2626;
+    --sc-bg-tint: rgba(22, 101, 52, 0.06);
+    --sc-glow: 0 0 8px rgba(220, 38, 38, 0.3);
+  }
+
   .sc-tint-layer {
     position: fixed;
     inset: 0;
     pointer-events: none;
     z-index: 9997;
     background: var(--sc-bg-tint);
-    transition: background 0.35s ease;
+    transition: background 0.3s ease;
   }
 
-  /* Doodle overlay layer */
   .sc-doodle-layer {
     position: fixed;
     inset: 0;
@@ -57,13 +61,11 @@
 
   .sc-doodle {
     position: absolute;
-    opacity: 0.9;
+    opacity: 0.92;
     filter: drop-shadow(var(--sc-glow));
-    transition: opacity 0.3s ease, transform 0.3s ease;
     display: none;
   }
 
-  /* Show only doodles for the active theme */
   body[data-sc-theme="original"] .t-original,
   body[data-sc-theme="aliens"] .t-aliens,
   body[data-sc-theme="summer"] .t-summer,
@@ -71,18 +73,17 @@
     display: block;
   }
 
-  /* Positions */
-  .sc-tl { top: 0; left: 0; width: 130px; }
-  .sc-tr { top: 0; right: 0; width: 130px; transform: scaleX(-1); }
-  .sc-bl { bottom: 0; left: 0; width: 115px; transform: scaleY(-1); }
-  .sc-br { bottom: 0; right: 0; width: 115px; transform: scale(-1, -1); }
+  .sc-tl { top: 0; left: 0; width: 145px; }
+  .sc-tr { top: 0; right: 16px; width: 145px; transform: scaleX(-1); }
+  .sc-bl { bottom: 0; left: 0; width: 130px; transform: scaleY(-1); }
+  .sc-br { bottom: 0; right: 16px; width: 130px; transform: scale(-1, -1); }
 
-  .sc-float-1 { top: 18px; left: 84px; width: 34px; animation: sc-sway 4.2s ease-in-out infinite; transform-origin: top center; }
-  .sc-float-2 { bottom: 26px; right: 78px; width: 34px; animation: sc-bob 3.8s ease-in-out infinite; }
-  .sc-float-3 { top: 16%; right: 2.5%; width: 34px; animation: sc-bob 5s ease-in-out infinite; }
-  .sc-float-4 { bottom: 20%; left: 2.2%; width: 30px; animation: sc-sway 4.8s ease-in-out infinite; }
-  .sc-float-5 { top: 34%; left: 2.8%; width: 24px; animation: sc-pulse 3.2s ease-in-out infinite; }
-  .sc-float-6 { bottom: 38%; right: 2.8%; width: 24px; animation: sc-pulse 2.8s ease-in-out infinite; }
+  .sc-float-1 { top: 18px; left: 96px; width: 38px; animation: sc-sway 4.2s ease-in-out infinite; transform-origin: top center; }
+  .sc-float-2 { bottom: 26px; right: 94px; width: 36px; animation: sc-bob 3.8s ease-in-out infinite; }
+  .sc-float-3 { top: 16%; right: 26px; width: 36px; animation: sc-bob 5s ease-in-out infinite; }
+  .sc-float-4 { bottom: 20%; left: 22px; width: 34px; animation: sc-sway 4.8s ease-in-out infinite; }
+  .sc-float-5 { top: 34%; left: 24px; width: 28px; animation: sc-pulse 3.2s ease-in-out infinite; }
+  .sc-float-6 { bottom: 38%; right: 26px; width: 28px; animation: sc-pulse 2.8s ease-in-out infinite; }
 
   @keyframes sc-sway {
     0%, 100% { transform: rotate(-6deg); }
@@ -93,11 +94,10 @@
     50% { transform: translateY(-7px); }
   }
   @keyframes sc-pulse {
-    0%, 100% { transform: scale(1); opacity: 0.7; }
+    0%, 100% { transform: scale(1); opacity: 0.8; }
     50% { transform: scale(1.14); opacity: 1; }
   }
 
-  /* Falling particles container (snow / stars / bubbles / sparks) */
   .sc-particles {
     position: fixed;
     inset: 0;
@@ -109,17 +109,17 @@
     position: absolute;
     top: -12px;
     border-radius: 50%;
-    opacity: 0.75;
+    opacity: 0.7;
     animation: sc-fall linear infinite;
   }
   @keyframes sc-fall {
     to { transform: translateY(105vh) rotate(360deg); }
   }
 
-  /* Theme Switcher Tab */
+  /* Theme Switcher Side Tab */
   .sc-theme-dock {
     position: fixed;
-    right: 0;
+    right: 12px;
     top: 50%;
     transform: translateY(-50%);
     z-index: 10000;
@@ -132,8 +132,7 @@
     background: var(--sc-panel-bg);
     color: var(--sc-text);
     border: 1px solid var(--sc-panel-border);
-    border-right: none;
-    border-radius: 10px 0 0 10px;
+    border-radius: 10px;
     padding: 12px 8px;
     cursor: pointer;
     writing-mode: vertical-rl;
@@ -142,14 +141,14 @@
     font-weight: 700;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    box-shadow: -4px 4px 18px rgba(0, 0, 0, 0.45);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     backdrop-filter: blur(8px);
-    transition: border-color 0.2s, color 0.2s, padding 0.2s;
+    transition: border-color 0.2s, color 0.2s, transform 0.2s;
   }
   .sc-theme-toggle:hover {
     color: var(--sc-accent);
     border-color: var(--sc-accent);
-    padding-right: 12px;
+    transform: translateX(-2px);
   }
 
   .sc-theme-panel {
@@ -157,18 +156,20 @@
     overflow: hidden;
     background: var(--sc-panel-bg);
     border: 1px solid transparent;
-    border-right: none;
+    border-radius: 10px 0 0 10px;
     backdrop-filter: blur(12px);
-    box-shadow: -8px 8px 28px rgba(0, 0, 0, 0.6);
-    transition: width 0.26s ease, border-color 0.26s ease, padding 0.26s ease;
+    box-shadow: -8px 8px 28px rgba(0, 0, 0, 0.45);
+    transition: width 0.26s ease, border-color 0.26s ease, padding 0.26s ease, margin 0.26s ease;
     display: flex;
     flex-direction: column;
     gap: 6px;
     padding: 0;
+    margin-right: 0;
   }
   .sc-theme-dock.open .sc-theme-panel {
     width: 158px;
     padding: 12px;
+    margin-right: 6px;
     border-color: var(--sc-panel-border);
   }
 
@@ -176,15 +177,15 @@
     font-size: 10px;
     letter-spacing: 0.15em;
     text-transform: uppercase;
-    color: rgba(255, 255, 255, 0.55);
+    color: rgba(255, 255, 255, 0.6);
     margin-bottom: 4px;
     white-space: nowrap;
   }
 
   .sc-theme-btn {
-    background: rgba(255, 255, 255, 0.05);
+    background: rgba(255, 255, 255, 0.06);
     color: var(--sc-text);
-    border: 1px solid rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.12);
     border-radius: 7px;
     padding: 8px 10px;
     font-size: 11px;
@@ -199,18 +200,20 @@
     transition: background 0.18s, border-color 0.18s, transform 0.15s;
   }
   .sc-theme-btn:hover {
-    background: rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.14);
     transform: translateX(-2px);
   }
   .sc-theme-btn.active {
     border-color: var(--sc-accent);
-    background: rgba(255, 255, 255, 0.14);
+    background: rgba(255, 255, 255, 0.16);
     box-shadow: var(--sc-glow);
   }
 
   @media (max-width: 640px) {
-    .sc-tl, .sc-tr, .sc-bl, .sc-br { width: 80px; }
-    .sc-float-1, .sc-float-2, .sc-float-3, .sc-float-4 { width: 24px; }
+    .sc-theme-dock { right: 6px; }
+    .sc-tl, .sc-tr, .sc-bl, .sc-br { width: 88px; }
+    .sc-tr, .sc-br { right: 0; }
+    .sc-float-1, .sc-float-2, .sc-float-3, .sc-float-4 { width: 26px; }
     .sc-float-5, .sc-float-6 { display: none !important; }
   }
 </style>
@@ -220,23 +223,23 @@
 
 <div class="sc-doodle-layer" aria-hidden="true">
   <!-- ORIGINAL (SMALL CROSS: Webs, Spiders, Red-Outlined Crosses, Stars) -->
-  <svg class="sc-doodle t-original sc-tl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="1.6" stroke-linecap="round">
+  <svg class="sc-doodle t-original sc-tl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="2.1" stroke-linecap="round">
     <path d="M0 0 L110 25 M0 0 L85 80 M0 0 L25 110"/>
     <path d="M35 8 Q25 25 8 35 M68 16 Q48 48 16 68 M100 23 Q72 72 23 100"/>
   </svg>
-  <svg class="sc-doodle t-original sc-tr" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="1.6" stroke-linecap="round">
+  <svg class="sc-doodle t-original sc-tr" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="2.1" stroke-linecap="round">
     <path d="M0 0 L110 25 M0 0 L85 80 M0 0 L25 110"/>
     <path d="M35 8 Q25 25 8 35 M68 16 Q48 48 16 68 M100 23 Q72 72 23 100"/>
   </svg>
-  <svg class="sc-doodle t-original sc-bl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="1.6" stroke-linecap="round">
+  <svg class="sc-doodle t-original sc-bl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="2.1" stroke-linecap="round">
     <path d="M0 0 L110 25 M0 0 L85 80 M0 0 L25 110"/>
     <path d="M35 8 Q25 25 8 35 M68 16 Q48 48 16 68 M100 23 Q72 72 23 100"/>
   </svg>
-  <svg class="sc-doodle t-original sc-br" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="1.6" stroke-linecap="round">
+  <svg class="sc-doodle t-original sc-br" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="2.1" stroke-linecap="round">
     <path d="M0 0 L110 25 M0 0 L85 80 M0 0 L25 110"/>
     <path d="M35 8 Q25 25 8 35 M68 16 Q48 48 16 68 M100 23 Q72 72 23 100"/>
   </svg>
-  <svg class="sc-doodle t-original sc-float-1" viewBox="0 0 40 60" fill="none" stroke="var(--sc-ink)" stroke-width="1.8" stroke-linecap="round">
+  <svg class="sc-doodle t-original sc-float-1" viewBox="0 0 40 60" fill="none" stroke="var(--sc-ink)" stroke-width="2.2" stroke-linecap="round">
     <line x1="20" y1="0" x2="20" y2="26"/>
     <circle cx="20" cy="34" r="6" fill="var(--sc-ink)"/>
     <circle cx="20" cy="25" r="3.5" fill="var(--sc-ink)"/>
@@ -244,74 +247,74 @@
     <path d="M24 32 L33 28 L36 34 M25 35 L34 37 L35 43 M24 38 L31 44 L30 50"/>
   </svg>
   <svg class="sc-doodle t-original sc-float-3" viewBox="0 0 40 40" fill="none">
-    <path d="M16 4 H24 V16 H36 V24 H24 V36 H16 V24 H4 V16 H16 Z" fill="#111" stroke="var(--sc-accent)" stroke-width="2.2"/>
+    <path d="M16 4 H24 V16 H36 V24 H24 V36 H16 V24 H4 V16 H16 Z" fill="#111" stroke="var(--sc-accent)" stroke-width="2.4"/>
   </svg>
   <svg class="sc-doodle t-original sc-float-4" viewBox="0 0 40 40" fill="none">
-    <path d="M16 4 H24 V16 H36 V24 H24 V36 H16 V24 H4 V16 H16 Z" fill="#111" stroke="var(--sc-accent)" stroke-width="2.2"/>
+    <path d="M16 4 H24 V16 H36 V24 H24 V36 H16 V24 H4 V16 H16 Z" fill="#111" stroke="var(--sc-accent)" stroke-width="2.4"/>
   </svg>
-  <svg class="sc-doodle t-original sc-float-5" viewBox="0 0 32 32" fill="none" stroke="var(--sc-ink)" stroke-width="2" stroke-linejoin="round">
+  <svg class="sc-doodle t-original sc-float-5" viewBox="0 0 32 32" fill="none" stroke="var(--sc-ink)" stroke-width="2.2" stroke-linejoin="round">
     <path d="M16 2 L19.5 11.5 L30 12 L21.5 18.5 L24.5 29 L16 23 L7.5 29 L10.5 18.5 L2 12 L12.5 11.5 Z"/>
   </svg>
 
-  <!-- ALIENS (UFOs, Alien Heads, Planet Rings, Neon Stars) -->
-  <svg class="sc-doodle t-aliens sc-tl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-accent)" stroke-width="1.8" stroke-linecap="round">
-    <ellipse cx="44" cy="48" rx="34" ry="11"/>
+  <!-- ALIENS -->
+  <svg class="sc-doodle t-aliens sc-tl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-accent)" stroke-width="2.2" stroke-linecap="round">
+    <ellipse cx="44" cy="48" rx="34" ry="11" fill="rgba(22,163,74,0.12)"/>
     <path d="M24 44 C26 24, 62 24, 64 44"/>
     <path d="M26 57 L12 106 M62 57 L76 106" stroke-dasharray="4 4" stroke="var(--sc-ink)"/>
-    <circle cx="30" cy="48" r="2.5" fill="var(--sc-accent)"/>
-    <circle cx="44" cy="50" r="2.5" fill="var(--sc-accent)"/>
-    <circle cx="58" cy="48" r="2.5" fill="var(--sc-accent)"/>
+    <circle cx="30" cy="48" r="2.8" fill="var(--sc-accent)"/>
+    <circle cx="44" cy="50" r="2.8" fill="var(--sc-accent)"/>
+    <circle cx="58" cy="48" r="2.8" fill="var(--sc-accent)"/>
   </svg>
-  <svg class="sc-doodle t-aliens sc-float-3" viewBox="0 0 48 48" fill="none" stroke="var(--sc-accent)" stroke-width="2">
-    <path d="M24 6 C12 6, 8 18, 12 30 C15 38, 21 42, 24 42 C27 42, 33 38, 36 30 C40 18, 36 6, 24 6 Z" fill="#0d1f12"/>
-    <ellipse cx="17" cy="23" rx="4.5" ry="7" transform="rotate(-18 17 23)" fill="var(--sc-accent)"/>
-    <ellipse cx="31" cy="23" rx="4.5" ry="7" transform="rotate(18 31 23)" fill="var(--sc-accent)"/>
+  <svg class="sc-doodle t-aliens sc-float-3" viewBox="0 0 48 48" fill="none" stroke="var(--sc-ink)" stroke-width="2.2">
+    <path d="M24 6 C12 6, 8 18, 12 30 C15 38, 21 42, 24 42 C27 42, 33 38, 36 30 C40 18, 36 6, 24 6 Z" fill="#dcfce7"/>
+    <ellipse cx="17" cy="23" rx="4.5" ry="7" transform="rotate(-18 17 23)" fill="var(--sc-ink)"/>
+    <ellipse cx="31" cy="23" rx="4.5" ry="7" transform="rotate(18 31 23)" fill="var(--sc-ink)"/>
   </svg>
-  <svg class="sc-doodle t-aliens sc-float-4" viewBox="0 0 48 48" fill="none" stroke="var(--sc-ink)" stroke-width="1.8">
-    <circle cx="24" cy="24" r="10"/>
+  <svg class="sc-doodle t-aliens sc-float-4" viewBox="0 0 48 48" fill="none" stroke="var(--sc-ink)" stroke-width="2.1">
+    <circle cx="24" cy="24" r="10" fill="rgba(22,163,74,0.15)"/>
     <ellipse cx="24" cy="24" rx="22" ry="7" transform="rotate(-22 24 24)" stroke="var(--sc-accent)"/>
   </svg>
-  <svg class="sc-doodle t-aliens sc-br" viewBox="0 0 120 120" fill="none" stroke="var(--sc-accent)" stroke-width="1.8">
-    <path d="M88 18 L92 32 L106 36 L92 40 L88 54 L84 40 L70 36 L84 32 Z"/>
-    <circle cx="38" cy="70" r="3" fill="var(--sc-ink)"/>
-    <circle cx="62" cy="84" r="2" fill="var(--sc-accent)"/>
+  <svg class="sc-doodle t-aliens sc-br" viewBox="0 0 120 120" fill="none" stroke="var(--sc-accent)" stroke-width="2.1">
+    <path d="M88 18 L92 32 L106 36 L92 40 L88 54 L84 40 L70 36 L84 32 Z" fill="rgba(22,163,74,0.18)"/>
+    <circle cx="38" cy="70" r="3.5" fill="var(--sc-ink)"/>
+    <circle cx="62" cy="84" r="2.5" fill="var(--sc-accent)"/>
   </svg>
 
-  <!-- SUMMER (Sun, Waves, Sunglasses, Palm Sparkles) -->
-  <svg class="sc-doodle t-summer sc-tl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-accent)" stroke-width="2.2" stroke-linecap="round">
-    <circle cx="24" cy="24" r="20" fill="rgba(255, 195, 0, 0.25)"/>
+  <!-- SUMMER -->
+  <svg class="sc-doodle t-summer sc-tl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-accent)" stroke-width="2.4" stroke-linecap="round">
+    <circle cx="24" cy="24" r="20" fill="rgba(250, 204, 21, 0.35)"/>
     <path d="M24 54 V70 M54 24 H70 M46 46 L58 58 M62 12 L74 8 M12 62 L8 74"/>
   </svg>
-  <svg class="sc-doodle t-summer sc-bl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="2" stroke-linecap="round">
+  <svg class="sc-doodle t-summer sc-bl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="2.3" stroke-linecap="round">
     <path d="M0 95 Q20 78 40 95 T80 95 T120 95"/>
     <path d="M0 78 Q20 62 40 78 T80 78 T120 78" stroke="var(--sc-accent)"/>
   </svg>
-  <svg class="sc-doodle t-summer sc-float-3" viewBox="0 0 60 32" fill="none" stroke="var(--sc-ink)" stroke-width="2.2">
-    <rect x="4" y="8" width="22" height="14" rx="5" fill="rgba(255,107,53,0.35)"/>
-    <rect x="34" y="8" width="22" height="14" rx="5" fill="rgba(255,107,53,0.35)"/>
+  <svg class="sc-doodle t-summer sc-float-3" viewBox="0 0 60 32" fill="none" stroke="var(--sc-ink)" stroke-width="2.3">
+    <rect x="4" y="8" width="22" height="14" rx="5" fill="rgba(234,88,12,0.22)"/>
+    <rect x="34" y="8" width="22" height="14" rx="5" fill="rgba(234,88,12,0.22)"/>
     <path d="M26 13 H34 M4 12 L0 10 M56 12 L60 10"/>
   </svg>
-  <svg class="sc-doodle t-summer sc-float-6" viewBox="0 0 32 32" fill="none" stroke="var(--sc-accent)" stroke-width="2">
-    <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z"/>
+  <svg class="sc-doodle t-summer sc-float-6" viewBox="0 0 32 32" fill="none" stroke="var(--sc-accent)" stroke-width="2.2">
+    <path d="M16 2 L19 13 L30 16 L19 19 L16 30 L13 19 L2 16 L13 13 Z" fill="rgba(250,204,21,0.35)"/>
   </svg>
 
-  <!-- CHRISTMAS (Snowflakes, Holly/Cross Wreath, Candy Cane Stripes, Tree) -->
-  <svg class="sc-doodle t-christmas sc-tl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="1.8" stroke-linecap="round">
+  <!-- CHRISTMAS -->
+  <svg class="sc-doodle t-christmas sc-tl" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="2.1" stroke-linecap="round">
     <path d="M40 10 V70 M10 40 H70 M19 19 L61 61 M61 19 L19 61"/>
     <path d="M32 18 L40 24 L48 18 M32 62 L40 56 L48 62 M18 32 L24 40 L18 48 M62 32 L56 40 L62 48"/>
   </svg>
-  <svg class="sc-doodle t-christmas sc-tr" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="1.8" stroke-linecap="round">
+  <svg class="sc-doodle t-christmas sc-tr" viewBox="0 0 120 120" fill="none" stroke="var(--sc-ink)" stroke-width="2.1" stroke-linecap="round">
     <path d="M40 10 V70 M10 40 H70 M19 19 L61 61 M61 19 L19 61"/>
     <path d="M32 18 L40 24 L48 18 M32 62 L40 56 L48 62"/>
   </svg>
   <svg class="sc-doodle t-christmas sc-float-3" viewBox="0 0 40 40" fill="none">
-    <path d="M16 4 H24 V16 H36 V24 H24 V36 H16 V24 H4 V16 H16 Z" fill="#1b4332" stroke="var(--sc-accent)" stroke-width="2.2"/>
+    <path d="M16 4 H24 V16 H36 V24 H24 V36 H16 V24 H4 V16 H16 Z" fill="#14532d" stroke="var(--sc-accent)" stroke-width="2.3"/>
     <circle cx="20" cy="20" r="3" fill="var(--sc-accent)"/>
   </svg>
-  <svg class="sc-doodle t-christmas sc-float-4" viewBox="0 0 44 52" fill="none" stroke="var(--sc-ink)" stroke-width="2" stroke-linejoin="round">
-    <polygon points="22,4 8,24 16,24 4,42 40,42 28,24 36,24" fill="rgba(27,67,50,0.65)"/>
-    <rect x="19" y="42" width="6" height="8" fill="#6f4518" stroke="none"/>
-    <circle cx="22" cy="4" r="3" fill="var(--sc-accent)" stroke="none"/>
+  <svg class="sc-doodle t-christmas sc-float-4" viewBox="0 0 44 52" fill="none" stroke="var(--sc-ink)" stroke-width="2.1" stroke-linejoin="round">
+    <polygon points="22,4 8,24 16,24 4,42 40,42 28,24 36,24" fill="#166534"/>
+    <rect x="19" y="42" width="6" height="8" fill="#78350f" stroke="none"/>
+    <circle cx="22" cy="4" r="3.2" fill="var(--sc-accent)" stroke="none"/>
   </svg>
 </div>
 
@@ -337,15 +340,15 @@
 
     function spawnParticles(theme) {
       particlesEl.innerHTML = '';
-      if (theme === 'original') return; // Clean OG Small Cross look
+      if (theme === 'original') return;
 
-      const count = theme === 'christmas' ? 28 : 14;
-      const color = theme === 'aliens' ? '#39ff14' : theme === 'summer' ? '#ffd166' : '#ffffff';
+      const count = theme === 'christmas' ? 24 : 12;
+      const color = theme === 'aliens' ? '#16a34a' : theme === 'summer' ? '#ea580c' : '#15803d';
 
       for (let i = 0; i < count; i++) {
         const dot = document.createElement('span');
         dot.className = 'sc-particle';
-        const size = theme === 'christmas' ? (3 + Math.random() * 5) : (2 + Math.random() * 4);
+        const size = theme === 'christmas' ? (3 + Math.random() * 4) : (2.5 + Math.random() * 3.5);
         dot.style.width = size + 'px';
         dot.style.height = size + 'px';
         dot.style.left = Math.random() * 100 + 'vw';
