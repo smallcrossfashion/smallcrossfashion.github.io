@@ -10,22 +10,19 @@
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://small.cr0ss.cc.cd/" />
   <meta property="og:image" content="https://small.cr0ss.cc.cd/emblem.png" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="SMALL CROSS FASHION — Official Drop" />
-  <meta name="twitter:description" content="Limited underground streetwear drop: Ringer Tee, Hoodie, Emblem Stickers, and Wall Banner." />
-  <meta name="twitter:image" content="https://small.cr0ss.cc.cd/emblem.png" />
   <link rel="icon" type="image/png" href="emblem.png" />
   <style>
     :root {
-      --bg: #080808;
-      --surface: #111111;
-      --surface-2: #181818;
-      --ink: #f4f4f4;
-      --muted: #9a9a9a;
-      --crimson: #cc1111;
-      --crimson-bright: #ff2a2a;
-      --border: #2a2a2a;
-      --border-strong: #f4f4f4;
+      --bg: #3e3e3e;
+      --bg-dark: #2c2c2c;
+      --panel: #1f1f1f;
+      --card: #f5f5f5;
+      --ink: #111111;
+      --white: #ffffff;
+      --red: #e01b1b;
+      --orange: #e87a1e;
+      --gold: #f4a438;
+      --border: #0a0a0a;
     }
 
     * {
@@ -39,442 +36,434 @@
     }
 
     body {
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: ui-monospace, "Courier New", Courier, monospace;
       background: var(--bg);
-      color: var(--ink);
-      line-height: 1.5;
+      color: var(--white);
+      line-height: 1.45;
       overflow-x: hidden;
-      position: relative;
     }
 
-    /* Subtle CRT scanline + grain overlay */
-    body::before {
-      content: "";
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 999;
-      background:
-        repeating-linear-gradient(
-          0deg,
-          rgba(255, 255, 255, 0.018) 0px,
-          rgba(255, 255, 255, 0.018) 1px,
-          transparent 1px,
-          transparent 3px
-        );
-      opacity: 0.7;
-    }
-
-    /* Marquee Ticker */
-    .marquee-wrap {
-      background: var(--crimson);
-      color: #ffffff;
-      overflow: hidden;
-      white-space: nowrap;
-      border-bottom: 1px solid #000000;
-      padding: 7px 0;
-      font-size: 0.74rem;
-      font-weight: 900;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-    }
-
-    .marquee-track {
-      display: inline-block;
-      animation: scroll-marquee 22s linear infinite;
-    }
-
-    .marquee-track span {
-      padding-right: 40px;
-    }
-
-    @keyframes scroll-marquee {
-      0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    /* Sticky Topbar */
+    /* Top Minimal Header (Small Dark One style) */
     .topbar {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 22px;
-      border-bottom: 1px solid var(--border);
-      background: rgba(8, 8, 8, 0.94);
-      backdrop-filter: blur(6px);
+      padding: 14px 20px;
       position: sticky;
       top: 0;
-      z-index: 50;
+      z-index: 60;
+      background: rgba(62, 62, 62, 0.92);
+      backdrop-filter: blur(4px);
     }
 
-    .brand-left {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 900;
-      font-size: 0.88rem;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      white-space: nowrap;
-      color: var(--ink);
-      text-decoration: none;
-    }
-
-    .brand-left img {
-      width: 26px;
-      height: 26px;
-      object-fit: contain;
-      flex-shrink: 0;
-      filter: drop-shadow(0 0 6px rgba(204, 17, 17, 0.45));
-    }
-
-    .nav-links {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      flex-wrap: wrap;
-    }
-
-    .nav-links a {
-      color: var(--muted);
-      text-decoration: none;
-      font-size: 0.78rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      transition: color 0.15s ease;
-    }
-
-    .nav-links a:hover {
-      color: var(--ink);
-    }
-
-    .bag-btn {
-      background: var(--ink);
-      color: #080808;
-      border: 1px solid var(--ink);
-      border-radius: 3px;
-      padding: 7px 14px;
-      font-weight: 900;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
+    .hamburger-btn {
+      background: transparent;
+      border: none;
       cursor: pointer;
-      white-space: nowrap;
-      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      padding: 4px;
     }
 
-    .bag-btn:hover {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #ffffff;
+    .hamburger-btn span {
+      display: block;
+      width: 20px;
+      height: 2.5px;
+      background: var(--red);
+      border-radius: 2px;
+      transition: transform 0.2s ease;
     }
 
-    /* Hero */
+    .top-actions {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .icon-btn {
+      background: transparent;
+      border: none;
+      color: var(--white);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.85rem;
+      padding: 4px 6px;
+      border-radius: 6px;
+      transition: background 0.15s ease;
+    }
+
+    .icon-btn:hover {
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    /* Slide-out Drawer Menu */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      z-index: 120;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 260px;
+      height: 100%;
+      background: var(--panel);
+      border-right: 4px solid var(--border);
+      padding: 24px 20px;
+      z-index: 130;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-title {
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 1.4rem;
+      color: var(--red);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .drawer a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 900;
+      font-size: 1rem;
+      text-transform: uppercase;
+      padding: 10px 12px;
+      border: 2px solid var(--border);
+      background: var(--bg-dark);
+      border-radius: 8px;
+    }
+
+    .drawer a:hover {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* Hero Stage (Bone-inspired hand-drawn title) */
     .hero {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 18px 20px 36px;
       text-align: center;
-      padding: 56px 20px 34px;
-      border-bottom: 1px solid var(--border);
-      background:
-        radial-gradient(circle at 50% 0%, rgba(204, 17, 17, 0.16), transparent 60%),
-        var(--bg);
+      position: relative;
+    }
+
+    .hero-emblem-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 6px;
     }
 
     .hero-emblem {
-      width: 76px;
-      height: 76px;
+      width: 58px;
+      height: 58px;
       object-fit: contain;
-      display: block;
-      margin: 0 auto 14px;
-      filter: drop-shadow(0 0 12px rgba(204, 17, 17, 0.35));
+      filter: drop-shadow(0 4px 0 #0a0a0a);
     }
 
-    .hero h1 {
-      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      font-size: clamp(2.6rem, 7vw, 4.5rem);
-      color: var(--ink);
-      letter-spacing: 0.05em;
-      text-transform: uppercase;
-      line-height: 0.98;
-    }
-
-    .hero h1 span {
-      color: var(--crimson);
-    }
-
-    .hero p {
-      margin-top: 10px;
-      color: var(--muted);
-      font-size: 0.95rem;
-      font-weight: 600;
+    .hero-title {
+      font-family: Impact, Haettenschweiler, "Arial Black", sans-serif;
+      font-size: clamp(3rem, 9vw, 6.2rem);
+      line-height: 0.92;
       letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #f8f8f8;
+      -webkit-text-stroke: 3px #0a0a0a;
+      text-shadow: 4px 5px 0 #0a0a0a;
+      display: inline-block;
+      transform: rotate(-1.5deg);
     }
 
-    /* Filters */
+    .hero-title .accent {
+      color: var(--red);
+    }
+
+    .hero-sub {
+      margin-top: 10px;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: clamp(1.3rem, 3.5vw, 2.2rem);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--white);
+      -webkit-text-stroke: 1.5px #0a0a0a;
+      text-shadow: 2px 3px 0 #0a0a0a;
+    }
+
+    /* Flame Divider + Catalog Frame (matching the screenshot's framed tray) */
+    .tray-wrapper {
+      max-width: 1080px;
+      margin: 0 auto 60px;
+      padding: 0 18px;
+      position: relative;
+    }
+
+    .flames-svg {
+      display: block;
+      width: 100%;
+      max-width: 340px;
+      height: auto;
+      margin-bottom: -18px;
+      margin-left: 12px;
+      position: relative;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .catalog-frame {
+      background: linear-gradient(180deg, #5a1818 0%, #2b0f0f 100%);
+      border: 6px solid #0a0a0a;
+      border-radius: 22px;
+      padding: 24px 20px 30px;
+      box-shadow: 0 10px 0 #0a0a0a, inset 0 0 0 4px #6d6d6d;
+      position: relative;
+      z-index: 1;
+    }
+
     .filter-bar {
-      max-width: 1120px;
-      margin: 28px auto 0;
-      padding: 0 20px;
       display: flex;
-      gap: 8px;
+      gap: 10px;
       flex-wrap: wrap;
       justify-content: center;
+      margin-bottom: 24px;
     }
 
     .filter-btn {
-      background: var(--surface);
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 7px 16px;
-      font-size: 0.76rem;
-      font-weight: 800;
+      background: #141414;
+      color: var(--white);
+      border: 3px solid #0a0a0a;
+      border-radius: 999px;
+      padding: 7px 18px;
+      font-family: inherit;
+      font-size: 0.78rem;
+      font-weight: 900;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       cursor: pointer;
-      transition: all 0.15s ease;
+      box-shadow: 0 3px 0 #0a0a0a;
+      transition: transform 0.1s ease, background 0.15s ease;
     }
 
     .filter-btn.active,
     .filter-btn:hover {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #ffffff;
+      background: var(--red);
+      color: var(--white);
+      transform: translateY(-1px);
     }
 
-    /* Catalog */
     .catalog {
-      max-width: 1120px;
-      margin: 26px auto 64px;
-      padding: 0 20px;
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-      gap: 22px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 20px;
       align-items: stretch;
     }
 
+    /* White Rounded Product Cards (Small Dark One style) */
     .product-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 16px;
+      background: var(--card);
+      color: var(--ink);
+      border: 4px solid #0a0a0a;
+      border-radius: 16px;
+      padding: 14px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      text-align: left;
-      transition: border-color 0.2s ease, transform 0.2s ease;
+      position: relative;
+      box-shadow: 0 6px 0 #0a0a0a;
+      transition: transform 0.15s ease;
     }
 
     .product-card:hover {
-      border-color: var(--crimson);
-      transform: translateY(-3px);
+      transform: translateY(-4px);
     }
 
-    .card-top {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-    }
-
-    .product-tag {
-      font-size: 0.68rem;
-      font-weight: 900;
+    .card-badge {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      background: var(--red);
+      color: var(--white);
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: var(--crimson-bright);
-    }
-
-    .quick-view-btn {
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--muted);
-      font-size: 0.66rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 3px 8px;
-      border-radius: 2px;
-      cursor: pointer;
-    }
-
-    .quick-view-btn:hover {
-      border-color: var(--ink);
-      color: var(--ink);
+      padding: 3px 9px;
+      border: 2px solid #0a0a0a;
+      border-radius: 6px;
+      transform: rotate(-8deg);
+      z-index: 3;
     }
 
     .product-media {
-      background: #0d0d0d;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 14px;
-      height: 270px;
+      background: #ffffff;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      height: 220px;
       display: flex;
       align-items: center;
       justify-content: center;
-      margin-bottom: 14px;
-      overflow: hidden;
+      padding: 12px;
+      margin-bottom: 12px;
       cursor: pointer;
+      overflow: hidden;
     }
 
     .product-media img {
       max-width: 100%;
       max-height: 100%;
-      width: auto;
-      height: auto;
       object-fit: contain;
-      display: block;
-      transition: transform 0.3s ease;
+      transition: transform 0.25s ease;
     }
 
     .product-card:hover .product-media img {
-      transform: scale(1.07);
+      transform: scale(1.06);
     }
 
     .product-title {
-      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      font-size: 1.2rem;
-      color: var(--ink);
-      letter-spacing: 0.04em;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 1.15rem;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
+      color: #0a0a0a;
     }
 
     .product-price {
       font-weight: 900;
-      font-size: 0.96rem;
-      color: var(--crimson-bright);
-      margin-top: 3px;
-      margin-bottom: 14px;
+      font-size: 1rem;
+      color: var(--red);
+      margin: 2px 0 12px;
     }
 
     .controls-row {
       display: flex;
       gap: 8px;
       align-items: center;
-      flex-wrap: wrap;
     }
 
     select.size-select {
-      padding: 9px 10px;
-      border-radius: 3px;
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      color: var(--ink);
-      font-weight: 700;
-      font-size: 0.8rem;
+      padding: 8px 8px;
+      border: 3px solid #0a0a0a;
+      border-radius: 8px;
+      background: #ffffff;
+      color: #0a0a0a;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.78rem;
     }
 
     .add-btn {
       flex: 1;
-      min-width: 118px;
-      padding: 10px 12px;
-      border-radius: 3px;
-      border: 1px solid var(--ink);
-      background: var(--ink);
-      color: #080808;
+      padding: 9px 10px;
+      border: 3px solid #0a0a0a;
+      border-radius: 8px;
+      background: #0a0a0a;
+      color: var(--white);
+      font-family: inherit;
       font-weight: 900;
-      font-size: 0.78rem;
-      letter-spacing: 0.08em;
+      font-size: 0.76rem;
       text-transform: uppercase;
       cursor: pointer;
-      transition: all 0.15s ease;
+      transition: background 0.15s ease;
     }
 
     .add-btn:hover {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #ffffff;
+      background: var(--red);
     }
 
-    /* Section Containers */
+    /* Info / Bag / Sizing / FAQ panels */
     .section-wrap {
-      max-width: 1120px;
-      margin: 0 auto 48px;
-      padding: 0 20px;
+      max-width: 1080px;
+      margin: 0 auto 34px;
+      padding: 0 18px;
     }
 
     .panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-      padding: 24px;
+      background: var(--panel);
+      border: 5px solid #0a0a0a;
+      border-radius: 18px;
+      padding: 22px;
+      box-shadow: 0 6px 0 #0a0a0a;
     }
 
     .panel h2 {
-      font-family: Impact, Haettenschweiler, "Arial Narrow Bold", sans-serif;
-      font-size: 1.55rem;
-      color: var(--ink);
-      text-transform: uppercase;
+      font-family: Impact, "Arial Black", sans-serif;
+      font-size: 1.5rem;
       letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--white);
       margin-bottom: 14px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
-    .panel h2::before {
-      content: "";
-      display: inline-block;
-      width: 6px;
-      height: 18px;
-      background: var(--crimson);
+    .panel h2 span {
+      color: var(--red);
     }
 
-    /* Bag Section */
     .bag-items {
       list-style: none;
-      font-size: 0.9rem;
-      color: var(--ink);
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .bag-items li {
       padding: 10px 0;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 2px dashed #3a3a3a;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       flex-wrap: wrap;
+      font-size: 0.9rem;
     }
 
     .bag-item-actions {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: 6px;
     }
 
     .qty-btn {
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 2px;
+      background: var(--bg);
+      color: var(--white);
+      border: 2px solid #0a0a0a;
+      border-radius: 6px;
       width: 26px;
       height: 26px;
       font-weight: 900;
       cursor: pointer;
     }
 
-    .qty-btn:hover {
-      border-color: var(--crimson);
-      color: var(--crimson-bright);
-    }
-
-    .qty-val {
-      min-width: 18px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 0.85rem;
-    }
-
     .remove-btn {
       background: transparent;
-      color: var(--muted);
-      border: 1px solid var(--border);
-      border-radius: 2px;
-      padding: 4px 8px;
-      font-size: 0.7rem;
+      color: #cccccc;
+      border: 2px solid #444;
+      border-radius: 6px;
+      padding: 3px 8px;
+      font-family: inherit;
+      font-size: 0.72rem;
       font-weight: 800;
       text-transform: uppercase;
       cursor: pointer;
@@ -482,9 +471,9 @@
     }
 
     .remove-btn:hover {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #ffffff;
+      background: var(--red);
+      border-color: #0a0a0a;
+      color: var(--white);
     }
 
     .bag-footer {
@@ -494,51 +483,32 @@
       font-weight: 900;
       font-size: 1.05rem;
       flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    .bag-footer-btns {
-      display: flex;
       gap: 10px;
-      flex-wrap: wrap;
     }
 
-    .btn-secondary {
-      background: var(--surface-2);
-      color: var(--ink);
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      padding: 8px 14px;
-      font-size: 0.76rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.06em;
-      cursor: pointer;
-    }
-
-    .btn-secondary:hover {
-      border-color: var(--ink);
-    }
-
-    .btn-primary {
-      background: var(--crimson);
-      color: #ffffff;
-      border: 1px solid var(--crimson);
-      border-radius: 3px;
-      padding: 8px 16px;
-      font-size: 0.76rem;
+    .btn-pill {
+      padding: 9px 16px;
+      border: 3px solid #0a0a0a;
+      border-radius: 999px;
+      font-family: inherit;
       font-weight: 900;
+      font-size: 0.78rem;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
       cursor: pointer;
+      box-shadow: 0 3px 0 #0a0a0a;
     }
 
-    .btn-primary:hover {
-      background: var(--crimson-bright);
-      border-color: var(--crimson-bright);
+    .btn-dark {
+      background: #333;
+      color: var(--white);
     }
 
-    /* Sizing Chart Table */
+    .btn-red {
+      background: var(--red);
+      color: var(--white);
+    }
+
+    /* Size Table */
     .table-wrap {
       overflow-x: auto;
     }
@@ -546,33 +516,30 @@
     table.size-table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 0.85rem;
+      font-size: 0.86rem;
       text-align: left;
     }
 
     table.size-table th,
     table.size-table td {
       padding: 10px 12px;
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #383838;
     }
 
     table.size-table th {
-      color: var(--crimson-bright);
+      color: var(--gold);
       text-transform: uppercase;
-      font-size: 0.74rem;
-      letter-spacing: 0.08em;
-      font-weight: 900;
+      font-size: 0.76rem;
     }
 
     /* FAQ */
     .faq-list details {
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid #383838;
       padding: 12px 0;
     }
 
     .faq-list summary {
-      font-weight: 800;
-      font-size: 0.92rem;
+      font-weight: 900;
       cursor: pointer;
       list-style: none;
       display: flex;
@@ -582,9 +549,8 @@
 
     .faq-list summary::after {
       content: "+";
-      color: var(--crimson-bright);
-      font-weight: 900;
-      font-size: 1.1rem;
+      color: var(--red);
+      font-size: 1.2rem;
     }
 
     .faq-list details[open] summary::after {
@@ -593,15 +559,41 @@
 
     .faq-list p {
       margin-top: 8px;
-      color: var(--muted);
+      color: #cccccc;
       font-size: 0.88rem;
+    }
+
+    /* Floating Help Pill (Bottom Right like screenshot) */
+    .help-pill {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: #0a0a0a;
+      color: var(--white);
+      border: 2px solid #2b2b2b;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.45);
+      z-index: 80;
+    }
+
+    .help-pill:hover {
+      background: var(--red);
+      border-color: #0a0a0a;
     }
 
     /* Modals */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.8);
+      background: rgba(0, 0, 0, 0.78);
       display: none;
       align-items: center;
       justify-content: center;
@@ -614,263 +606,252 @@
     }
 
     .modal-box {
-      background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: 4px;
-      max-width: 520px;
+      background: var(--panel);
+      border: 4px solid #0a0a0a;
+      border-radius: 16px;
+      max-width: 500px;
       width: 100%;
       padding: 22px;
       position: relative;
+      box-shadow: 0 8px 0 #0a0a0a;
     }
 
     .modal-close {
       position: absolute;
       top: 12px;
       right: 12px;
-      background: transparent;
-      border: 1px solid var(--border);
-      color: var(--ink);
+      background: var(--bg);
+      border: 2px solid #0a0a0a;
+      border-radius: 6px;
+      color: var(--white);
       width: 28px;
       height: 28px;
       font-weight: 900;
       cursor: pointer;
     }
 
-    .modal-close:hover {
-      border-color: var(--crimson);
-      color: var(--crimson-bright);
-    }
-
     .modal-img {
       width: 100%;
-      max-height: 260px;
+      max-height: 240px;
       object-fit: contain;
-      background: #0a0a0a;
-      border: 1px solid var(--border);
+      background: #ffffff;
+      border: 3px solid #0a0a0a;
+      border-radius: 10px;
       padding: 12px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
 
     .order-textarea {
       width: 100%;
-      min-height: 150px;
-      background: #0a0a0a;
-      color: var(--ink);
-      border: 1px solid var(--border);
+      min-height: 140px;
+      background: #121212;
+      color: var(--white);
+      border: 2px solid #0a0a0a;
+      border-radius: 8px;
       padding: 12px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-family: inherit;
       font-size: 0.82rem;
       margin: 12px 0;
       resize: vertical;
     }
 
-    .copy-status {
-      font-size: 0.78rem;
-      color: #4ade80;
-      font-weight: 700;
-      margin-left: 8px;
-    }
-
     footer {
       text-align: center;
-      padding: 28px 20px 48px;
-      font-size: 0.76rem;
-      font-weight: 700;
-      color: var(--muted);
+      padding: 24px 20px 64px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #bdbdbd;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
-      border-top: 1px solid var(--border);
+      letter-spacing: 0.08em;
     }
   </style>
 </head>
 <body>
-  <div class="marquee-wrap" aria-hidden="true">
-    <div class="marquee-track">
-      <span>SMALL CROSS FASHION — LIMITED UNDERGROUND DROP</span>
-      <span>•</span>
-      <span>RINGER TEE / HOODIE / STICKERS / WALL BANNER</span>
-      <span>•</span>
-      <span>WORLDWIDE INQUIRIES OPEN</span>
-      <span>•</span>
-      <span>SMALL CROSS FASHION — LIMITED UNDERGROUND DROP</span>
-      <span>•</span>
-      <span>RINGER TEE / HOODIE / STICKERS / WALL BANNER</span>
-      <span>•</span>
-      <span>WORLDWIDE INQUIRIES OPEN</span>
-      <span>•</span>
+  <!-- Minimal Top Header -->
+  <header class="topbar">
+    <button class="hamburger-btn" id="menuBtn" type="button" aria-label="Open menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <div class="top-actions">
+      <button class="icon-btn" id="scrollBagBtn" type="button" aria-label="Open bag">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"></path>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <path d="M16 10a4 4 0 0 1-8 0"></path>
+        </svg>
+        <span id="bagCount">0</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Slide-out Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <nav class="drawer" id="drawer" aria-label="Main menu">
+    <div class="drawer-title">
+      <span>Menu</span>
+      <button class="modal-close" id="drawerClose" type="button" style="position: static;">×</button>
+    </div>
+    <a href="#catalog" class="drawer-link">Shop Drop</a>
+    <a href="#bagSection" class="drawer-link">Your Bag</a>
+    <a href="#sizing" class="drawer-link">Sizing Chart</a>
+    <a href="#faq" class="drawer-link">FAQ &amp; Help</a>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-emblem-row">
+      <img class="hero-emblem" src="emblem.png" alt="Small Cross Fashion emblem" />
+    </div>
+    <h1 class="hero-title">SMALL <span class="accent">CROSS</span></h1>
+    <div class="hero-sub">FASHION DROP</div>
+  </section>
+
+  <!-- Flame + Framed Catalog Tray -->
+  <div class="tray-wrapper">
+    <svg class="flames-svg" viewBox="0 0 360 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+      <path d="M22 108C10 82 28 60 36 42C44 24 42 10 42 10C42 10 66 24 68 48C70 72 86 58 92 40C98 22 98 16 98 16C98 16 118 34 114 62C110 82 126 78 138 64C150 50 154 32 154 32C154 32 174 52 170 78C168 92 184 98 198 108H22Z" fill="#e87a1e" stroke="#0a0a0a" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M44 108C38 92 48 76 54 62C60 48 58 38 58 38C58 38 74 48 76 68C78 86 92 78 96 66C100 54 100 50 100 50C100 50 112 64 108 86C104 100 120 104 132 108H44Z" fill="#f4a438" stroke="#0a0a0a" stroke-width="3" stroke-linejoin="round"/>
+    </svg>
+
+    <div class="catalog-frame">
+      <div class="filter-bar" role="group" aria-label="Filter items by category">
+        <button class="filter-btn active" data-filter="all" type="button">All</button>
+        <button class="filter-btn" data-filter="clothing" type="button">Clothing</button>
+        <button class="filter-btn" data-filter="accessories" type="button">Accessories</button>
+      </div>
+
+      <main class="catalog" id="catalog">
+        <article class="product-card" data-category="clothing">
+          <span class="card-badge">HOT!</span>
+          <div>
+            <div class="product-media" data-qv-title="SMALL CROSS RINGER TEE" data-qv-price="$19.99" data-qv-img="shirtfront.png" data-qv-desc="Heavyweight ringer tee with high-contrast collar trim and front chest print.">
+              <img src="shirtfront.png" alt="Small Cross Ringer Tee" />
+            </div>
+            <div class="product-title">SMALL CROSS RINGER TEE</div>
+            <div class="product-price">$19.99</div>
+          </div>
+          <div class="controls-row">
+            <select class="size-select" id="teeSize" aria-label="Ringer Tee size">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+            <button class="add-btn" id="addTeeBtn" type="button">Add</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="clothing">
+          <span class="card-badge">DROP</span>
+          <div>
+            <div class="product-media" data-qv-title="SMALL CROSS HOODIE" data-qv-price="$29.99" data-qv-img="hoodie.png" data-qv-desc="Boxy streetwear hoodie with front graphic print and double-lined hood.">
+              <img src="hoodie.png" alt="Small Cross Hoodie" />
+            </div>
+            <div class="product-title">SMALL CROSS HOODIE</div>
+            <div class="product-price">$29.99</div>
+          </div>
+          <div class="controls-row">
+            <select class="size-select" id="hoodieSize" aria-label="Hoodie size">
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+            </select>
+            <button class="add-btn" id="addHoodieBtn" type="button">Add</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="accessories">
+          <span class="card-badge">NEW</span>
+          <div>
+            <div class="product-media" data-qv-title="CROSS EMBLEM STICKER PACK" data-qv-price="$8.99" data-qv-img="emblem.png" data-qv-desc="Die-cut matte vinyl emblem stickers for laptops, boards, and cases.">
+              <img src="emblem.png" alt="Small Cross Sticker Pack" />
+            </div>
+            <div class="product-title">CROSS EMBLEM STICKER PACK</div>
+            <div class="product-price">$8.99</div>
+          </div>
+          <div class="controls-row">
+            <select class="size-select" id="stickerPack" aria-label="Sticker pack option">
+              <option value="3-Pack" selected>3-Pk</option>
+              <option value="6-Pack">6-Pk</option>
+            </select>
+            <button class="add-btn" id="addStickerBtn" type="button">Add</button>
+          </div>
+        </article>
+
+        <article class="product-card" data-category="accessories">
+          <span class="card-badge">LTD</span>
+          <div>
+            <div class="product-media" data-qv-title="CROSS ROOM WALL BANNER" data-qv-price="$24.99" data-qv-img="emblem.png" data-qv-desc="Lightweight hanging wall flag built for bedroom or studio setups.">
+              <img src="emblem.png" alt="Small Cross Room Banner" />
+            </div>
+            <div class="product-title">CROSS ROOM WALL BANNER</div>
+            <div class="product-price">$24.99</div>
+          </div>
+          <div class="controls-row">
+            <select class="size-select" id="bannerSize" aria-label="Banner size">
+              <option value="Standard" selected>Std</option>
+              <option value="Large">Lrg</option>
+            </select>
+            <button class="add-btn" id="addBannerBtn" type="button">Add</button>
+          </div>
+        </article>
+      </main>
     </div>
   </div>
 
-  <header class="topbar">
-    <a class="brand-left" href="#">
-      <img src="emblem.png" alt="Small Cross Fashion emblem" />
-      <span>SMALL CROSS FASHION</span>
-    </a>
-    <nav class="nav-links" aria-label="Primary navigation">
-      <a href="#catalog">Drop</a>
-      <a href="#sizing">Sizing</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <button class="bag-btn" id="scrollBagBtn" type="button">Bag (<span id="bagCount">0</span>)</button>
-  </header>
-
-  <section class="hero">
-    <img class="hero-emblem" src="emblem.png" alt="Small Cross Fashion mark" />
-    <h1>SMALL <span>CROSS</span> FASHION</h1>
-    <p>Ringer Tee, Hoodie, Wall Banner &amp; Emblem Stickers</p>
-  </section>
-
-  <div class="filter-bar" role="group" aria-label="Filter items by category">
-    <button class="filter-btn active" data-filter="all" type="button">All</button>
-    <button class="filter-btn" data-filter="clothing" type="button">Clothing</button>
-    <button class="filter-btn" data-filter="accessories" type="button">Accessories</button>
-  </div>
-
-  <main class="catalog" id="catalog">
-    <article class="product-card" data-category="clothing">
-      <div>
-        <div class="card-top">
-          <span class="product-tag">Clothing</span>
-          <button class="quick-view-btn" type="button" data-qv-title="SMALL CROSS RINGER TEE" data-qv-price="$19.99" data-qv-img="shirtfront.png" data-qv-desc="Heavyweight ringer tee with high-contrast collar trim and front chest print.">Quick View</button>
-        </div>
-        <div class="product-media" data-qv-title="SMALL CROSS RINGER TEE" data-qv-price="$19.99" data-qv-img="shirtfront.png" data-qv-desc="Heavyweight ringer tee with high-contrast collar trim and front chest print.">
-          <img src="shirtfront.png" alt="Small Cross Ringer Tee" />
-        </div>
-        <div class="product-title">SMALL CROSS RINGER TEE</div>
-        <div class="product-price">$19.99</div>
-      </div>
-      <div class="controls-row">
-        <select class="size-select" id="teeSize" aria-label="Ringer Tee size">
-          <option value="S">Size: S</option>
-          <option value="M" selected>Size: M</option>
-          <option value="L">Size: L</option>
-          <option value="XL">Size: XL</option>
-        </select>
-        <button class="add-btn" id="addTeeBtn" type="button">Add to Bag</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-category="clothing">
-      <div>
-        <div class="card-top">
-          <span class="product-tag">Clothing</span>
-          <button class="quick-view-btn" type="button" data-qv-title="SMALL CROSS HOODIE" data-qv-price="$29.99" data-qv-img="hoodie.png" data-qv-desc="Boxy streetwear hoodie with front graphic print and double-lined hood.">Quick View</button>
-        </div>
-        <div class="product-media" data-qv-title="SMALL CROSS HOODIE" data-qv-price="$29.99" data-qv-img="hoodie.png" data-qv-desc="Boxy streetwear hoodie with front graphic print and double-lined hood.">
-          <img src="hoodie.png" alt="Small Cross Hoodie" />
-        </div>
-        <div class="product-title">SMALL CROSS HOODIE</div>
-        <div class="product-price">$29.99</div>
-      </div>
-      <div class="controls-row">
-        <select class="size-select" id="hoodieSize" aria-label="Hoodie size">
-          <option value="S">Size: S</option>
-          <option value="M" selected>Size: M</option>
-          <option value="L">Size: L</option>
-          <option value="XL">Size: XL</option>
-        </select>
-        <button class="add-btn" id="addHoodieBtn" type="button">Add to Bag</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-category="accessories">
-      <div>
-        <div class="card-top">
-          <span class="product-tag">Accessories</span>
-          <button class="quick-view-btn" type="button" data-qv-title="CROSS EMBLEM STICKER PACK" data-qv-price="$8.99" data-qv-img="emblem.png" data-qv-desc="Die-cut matte vinyl emblem stickers for laptops, boards, and cases.">Quick View</button>
-        </div>
-        <div class="product-media" data-qv-title="CROSS EMBLEM STICKER PACK" data-qv-price="$8.99" data-qv-img="emblem.png" data-qv-desc="Die-cut matte vinyl emblem stickers for laptops, boards, and cases.">
-          <img src="emblem.png" alt="Small Cross Sticker Pack" />
-        </div>
-        <div class="product-title">CROSS EMBLEM STICKER PACK</div>
-        <div class="product-price">$8.99</div>
-      </div>
-      <div class="controls-row">
-        <select class="size-select" id="stickerPack" aria-label="Sticker pack option">
-          <option value="3-Pack" selected>3-Pack</option>
-          <option value="6-Pack">6-Pack</option>
-        </select>
-        <button class="add-btn" id="addStickerBtn" type="button">Add to Bag</button>
-      </div>
-    </article>
-
-    <article class="product-card" data-category="accessories">
-      <div>
-        <div class="card-top">
-          <span class="product-tag">Accessories</span>
-          <button class="quick-view-btn" type="button" data-qv-title="CROSS ROOM WALL BANNER" data-qv-price="$24.99" data-qv-img="emblem.png" data-qv-desc="Lightweight hanging wall flag built for bedroom or studio setups.">Quick View</button>
-        </div>
-        <div class="product-media" data-qv-title="CROSS ROOM WALL BANNER" data-qv-price="$24.99" data-qv-img="emblem.png" data-qv-desc="Lightweight hanging wall flag built for bedroom or studio setups.">
-          <img src="emblem.png" alt="Small Cross Room Banner" />
-        </div>
-        <div class="product-title">CROSS ROOM WALL BANNER</div>
-        <div class="product-price">$24.99</div>
-      </div>
-      <div class="controls-row">
-        <select class="size-select" id="bannerSize" aria-label="Banner size">
-          <option value="Standard" selected>Standard</option>
-          <option value="Large">Large</option>
-        </select>
-        <button class="add-btn" id="addBannerBtn" type="button">Add to Bag</button>
-      </div>
-    </article>
-  </main>
-
+  <!-- Bag Section -->
   <section class="section-wrap" id="bagSection">
     <div class="panel">
-      <h2>Selected Items</h2>
+      <h2>Your <span>Bag</span></h2>
       <ul class="bag-items" id="bagList">
         <li><span>No items selected yet.</span><span>$0.00</span></li>
       </ul>
       <div class="bag-footer">
         <span>Total: <span id="bagTotal">$0.00</span></span>
-        <div class="bag-footer-btns">
-          <button class="btn-secondary" id="clearBagBtn" type="button">Clear Bag</button>
-          <button class="btn-primary" id="checkoutBtn" type="button">Order Summary</button>
+        <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+          <button class="btn-pill btn-dark" id="clearBagBtn" type="button">Clear</button>
+          <button class="btn-pill btn-red" id="checkoutBtn" type="button">Order Summary</button>
         </div>
       </div>
     </div>
   </section>
 
+  <!-- Sizing Chart -->
   <section class="section-wrap" id="sizing">
     <div class="panel">
-      <h2>Sizing Chart</h2>
+      <h2>Sizing <span>Chart</span></h2>
       <div class="table-wrap">
         <table class="size-table">
           <thead>
-            <tr>
-              <th>Size</th>
-              <th>Chest Width (in)</th>
-              <th>Body Length (in)</th>
-              <th>Fit Note</th>
-            </tr>
+            <tr><th>Size</th><th>Chest</th><th>Length</th><th>Fit</th></tr>
           </thead>
           <tbody>
             <tr><td>S</td><td>18" – 19"</td><td>27"</td><td>True to size</td></tr>
             <tr><td>M</td><td>20" – 21"</td><td>28"</td><td>Relaxed fit</td></tr>
             <tr><td>L</td><td>22" – 23"</td><td>29"</td><td>Slightly boxy</td></tr>
-            <tr><td>XL</td><td>24" – 25"</td><td>30"</td><td>Oversized fit</td></tr>
+            <tr><td>XL</td><td>24" – 25"</td><td>30"</td><td>Oversized</td></tr>
           </tbody>
         </table>
       </div>
     </div>
   </section>
 
+  <!-- FAQ -->
   <section class="section-wrap" id="faq">
     <div class="panel">
-      <h2>FAQ</h2>
+      <h2>FAQ &amp; <span>Help</span></h2>
       <div class="faq-list">
         <details>
           <summary>How do I place an order?</summary>
-          <p>Add your pieces and sizes to the bag, click "Order Summary", and copy your order text to send directly with your drop inquiry.</p>
+          <p>Add your items and sizes to the bag, click "Order Summary", and copy your order text to send with your inquiry.</p>
         </details>
         <details>
-          <summary>Does my bag stay saved if I refresh?</summary>
-          <p>Yes—items, variants, and quantities are saved automatically in your browser using localStorage.</p>
-        </details>
-        <details>
-          <summary>When do new drops go live?</summary>
-          <p>Follow the announcement bar at the top of the site for limited restocks and new graphic pieces.</p>
+          <summary>Does my bag stay saved?</summary>
+          <p>Yes—your bag is automatically saved in your browser using localStorage.</p>
         </details>
       </div>
     </div>
@@ -878,56 +859,70 @@
 
   <footer>SMALL CROSS FASHION — ALL RIGHTS RESERVED</footer>
 
+  <!-- Floating Help Pill -->
+  <button class="help-pill" id="helpPillBtn" type="button">? Help</button>
+
   <!-- Quick View Modal -->
   <div class="modal-backdrop" id="qvModal" role="dialog" aria-modal="true" aria-labelledby="qvTitle">
     <div class="modal-box">
-      <button class="modal-close" id="qvClose" type="button" aria-label="Close quick view">×</button>
+      <button class="modal-close" id="qvClose" type="button" aria-label="Close">×</button>
       <img class="modal-img" id="qvImg" src="" alt="" />
-      <h3 id="qvTitle" style="font-family: Impact, sans-serif; font-size: 1.4rem; letter-spacing: 0.04em; text-transform: uppercase;"></h3>
-      <div id="qvPrice" style="color: #ff2a2a; font-weight: 900; margin: 4px 0 8px;"></div>
-      <p id="qvDesc" style="color: #9a9a9a; font-size: 0.9rem;"></p>
+      <h3 id="qvTitle" style="font-family: Impact, sans-serif; font-size: 1.4rem; text-transform: uppercase;"></h3>
+      <div id="qvPrice" style="color: #e01b1b; font-weight: 900; margin: 4px 0 8px;"></div>
+      <p id="qvDesc" style="color: #cccccc; font-size: 0.9rem;"></p>
     </div>
   </div>
 
-  <!-- Order Summary / Checkout Modal -->
+  <!-- Order Summary Modal -->
   <div class="modal-backdrop" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
     <div class="modal-box">
-      <button class="modal-close" id="orderClose" type="button" aria-label="Close order summary">×</button>
-      <h3 id="orderModalTitle" style="font-family: Impact, sans-serif; font-size: 1.4rem; letter-spacing: 0.04em; text-transform: uppercase;">Order Inquiry Summary</h3>
-      <p style="color: #9a9a9a; font-size: 0.85rem; margin-top: 4px;">Copy this breakdown and send it to confirm your order.</p>
+      <button class="modal-close" id="orderClose" type="button" aria-label="Close">×</button>
+      <h3 id="orderModalTitle" style="font-family: Impact, sans-serif; font-size: 1.4rem; text-transform: uppercase;">Order Summary</h3>
       <textarea class="order-textarea" id="orderText" readonly></textarea>
-      <div style="display: flex; align-items: center;">
-        <button class="btn-primary" id="copyOrderBtn" type="button">Copy Summary</button>
-        <span class="copy-status" id="copyStatus"></span>
+      <div style="display: flex; align-items: center; gap: 10px;">
+        <button class="btn-pill btn-red" id="copyOrderBtn" type="button">Copy Summary</button>
+        <span id="copyStatus" style="color: #4ade80; font-weight: 800; font-size: 0.8rem;"></span>
       </div>
     </div>
   </div>
 
   <script>
+    // Drawer toggle
+    const drawer = document.getElementById("drawer");
+    const drawerBackdrop = document.getElementById("drawerBackdrop");
+    function toggleDrawer(open) {
+      drawer.classList.toggle("open", open);
+      drawerBackdrop.classList.toggle("open", open);
+    }
+    document.getElementById("menuBtn").addEventListener("click", () => toggleDrawer(true));
+    document.getElementById("drawerClose").addEventListener("click", () => toggleDrawer(false));
+    drawerBackdrop.addEventListener("click", () => toggleDrawer(false));
+    document.querySelectorAll(".drawer-link").forEach((a) => a.addEventListener("click", () => toggleDrawer(false)));
+
+    // Floating Help button scrolls to FAQ
+    document.getElementById("helpPillBtn").addEventListener("click", () => {
+      document.getElementById("faq").scrollIntoView({ behavior: "smooth" });
+    });
+
+    // Shopping Bag with localStorage
     const STORAGE_KEY = "scf_bag_v1";
     let bag = [];
-
     try {
       const saved = localStorage.getItem(STORAGE_KEY);
       if (saved) bag = JSON.parse(saved);
-    } catch (e) {
-      bag = [];
-    }
+    } catch (e) { bag = []; }
 
     const bagCountEl = document.getElementById("bagCount");
     const bagListEl = document.getElementById("bagList");
     const bagTotalEl = document.getElementById("bagTotal");
 
     function saveBag() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(bag));
-      } catch (e) {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(bag)); } catch (e) {}
     }
 
     function renderBag() {
       const totalQty = bag.reduce((sum, item) => sum + item.qty, 0);
       bagCountEl.textContent = String(totalQty);
-
       if (bag.length === 0) {
         bagListEl.innerHTML = '<li><span>No items selected yet.</span><span>$0.00</span></li>';
         bagTotalEl.textContent = "$0.00";
@@ -937,116 +932,74 @@
 
       let total = 0;
       bagListEl.innerHTML = "";
-
       bag.forEach((item, index) => {
         const lineTotal = item.price * item.qty;
         total += lineTotal;
-
         const li = document.createElement("li");
-
-        const leftSpan = document.createElement("span");
-        leftSpan.textContent = `${item.name} (${item.variant}) — $${lineTotal.toFixed(2)}`;
+        const left = document.createElement("span");
+        left.textContent = `${item.name} (${item.variant}) — $${lineTotal.toFixed(2)}`;
 
         const actions = document.createElement("div");
         actions.className = "bag-item-actions";
 
-        const minusBtn = document.createElement("button");
-        minusBtn.type = "button";
-        minusBtn.className = "qty-btn";
-        minusBtn.textContent = "−";
-        minusBtn.addEventListener("click", () => {
-          if (item.qty > 1) {
-            item.qty -= 1;
-          } else {
-            bag.splice(index, 1);
-          }
+        const minus = document.createElement("button");
+        minus.type = "button";
+        minus.className = "qty-btn";
+        minus.textContent = "−";
+        minus.addEventListener("click", () => {
+          if (item.qty > 1) item.qty -= 1; else bag.splice(index, 1);
           renderBag();
         });
 
-        const qtyVal = document.createElement("span");
-        qtyVal.className = "qty-val";
-        qtyVal.textContent = String(item.qty);
+        const qty = document.createElement("span");
+        qty.style.minWidth = "18px";
+        qty.style.textAlign = "center";
+        qty.textContent = String(item.qty);
 
-        const plusBtn = document.createElement("button");
-        plusBtn.type = "button";
-        plusBtn.className = "qty-btn";
-        plusBtn.textContent = "+";
-        plusBtn.addEventListener("click", () => {
-          item.qty += 1;
-          renderBag();
-        });
+        const plus = document.createElement("button");
+        plus.type = "button";
+        plus.className = "qty-btn";
+        plus.textContent = "+";
+        plus.addEventListener("click", () => { item.qty += 1; renderBag(); });
 
-        const removeBtn = document.createElement("button");
-        removeBtn.type = "button";
-        removeBtn.className = "remove-btn";
-        removeBtn.textContent = "Remove";
-        removeBtn.addEventListener("click", () => {
-          bag.splice(index, 1);
-          renderBag();
-        });
+        const rem = document.createElement("button");
+        rem.type = "button";
+        rem.className = "remove-btn";
+        rem.textContent = "Remove";
+        rem.addEventListener("click", () => { bag.splice(index, 1); renderBag(); });
 
-        actions.appendChild(minusBtn);
-        actions.appendChild(qtyVal);
-        actions.appendChild(plusBtn);
-        actions.appendChild(removeBtn);
-
-        li.appendChild(leftSpan);
-        li.appendChild(actions);
+        actions.append(minus, qty, plus, rem);
+        li.append(left, actions);
         bagListEl.appendChild(li);
       });
-
       bagTotalEl.textContent = `$${total.toFixed(2)}`;
       saveBag();
     }
 
     function addItem(name, variant, price) {
-      const existing = bag.find((item) => item.name === name && item.variant === variant);
-      if (existing) {
-        existing.qty += 1;
-      } else {
-        bag.push({ name, variant, price, qty: 1 });
-      }
+      const existing = bag.find((i) => i.name === name && i.variant === variant);
+      if (existing) existing.qty += 1;
+      else bag.push({ name, variant, price, qty: 1 });
       renderBag();
     }
 
-    document.getElementById("addTeeBtn").addEventListener("click", () => {
-      addItem("Small Cross Ringer Tee", document.getElementById("teeSize").value, 19.99);
-    });
+    document.getElementById("addTeeBtn").addEventListener("click", () => addItem("Small Cross Ringer Tee", document.getElementById("teeSize").value, 19.99));
+    document.getElementById("addHoodieBtn").addEventListener("click", () => addItem("Small Cross Hoodie", document.getElementById("hoodieSize").value, 29.99));
+    document.getElementById("addStickerBtn").addEventListener("click", () => addItem("Cross Emblem Sticker Pack", document.getElementById("stickerPack").value, 8.99));
+    document.getElementById("addBannerBtn").addEventListener("click", () => addItem("Cross Room Wall Banner", document.getElementById("bannerSize").value, 24.99));
+    document.getElementById("clearBagBtn").addEventListener("click", () => { bag = []; renderBag(); });
+    document.getElementById("scrollBagBtn").addEventListener("click", () => document.getElementById("bagSection").scrollIntoView({ behavior: "smooth" }));
 
-    document.getElementById("addHoodieBtn").addEventListener("click", () => {
-      addItem("Small Cross Hoodie", document.getElementById("hoodieSize").value, 29.99);
-    });
-
-    document.getElementById("addStickerBtn").addEventListener("click", () => {
-      addItem("Cross Emblem Sticker Pack", document.getElementById("stickerPack").value, 8.99);
-    });
-
-    document.getElementById("addBannerBtn").addEventListener("click", () => {
-      addItem("Cross Room Wall Banner", document.getElementById("bannerSize").value, 24.99);
-    });
-
-    document.getElementById("clearBagBtn").addEventListener("click", () => {
-      bag = [];
-      renderBag();
-    });
-
-    document.getElementById("scrollBagBtn").addEventListener("click", () => {
-      document.getElementById("bagSection").scrollIntoView({ behavior: "smooth" });
-    });
-
-    // Category filter
+    // Filters
     const filterButtons = document.querySelectorAll(".filter-btn");
     const productCards = document.querySelectorAll(".product-card");
-
     filterButtons.forEach((btn) => {
       btn.addEventListener("click", () => {
         const filter = btn.getAttribute("data-filter");
         filterButtons.forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-
         productCards.forEach((card) => {
-          const category = card.getAttribute("data-category");
-          card.style.display = filter === "all" || filter === category ? "flex" : "none";
+          card.style.display = filter === "all" || filter === card.getAttribute("data-category") ? "flex" : "none";
         });
       });
     });
@@ -1064,7 +1017,6 @@
         qvModal.classList.add("open");
       });
     });
-
     document.getElementById("qvClose").addEventListener("click", () => qvModal.classList.remove("open"));
     qvModal.addEventListener("click", (e) => { if (e.target === qvModal) qvModal.classList.remove("open"); });
 
@@ -1072,38 +1024,29 @@
     const orderModal = document.getElementById("orderModal");
     const orderText = document.getElementById("orderText");
     const copyStatus = document.getElementById("copyStatus");
-
     document.getElementById("checkoutBtn").addEventListener("click", () => {
       copyStatus.textContent = "";
       if (bag.length === 0) {
-        orderText.value = "Your bag is empty. Add items before generating an order summary.";
+        orderText.value = "Your bag is empty.";
       } else {
         let total = 0;
         const lines = ["SMALL CROSS FASHION — ORDER INQUIRY", "-----------------------------------"];
         bag.forEach((item) => {
-          const lineTotal = item.price * item.qty;
-          total += lineTotal;
-          lines.push(`${item.qty}x ${item.name} (${item.variant}) — $${lineTotal.toFixed(2)}`);
+          const lt = item.price * item.qty;
+          total += lt;
+          lines.push(`${item.qty}x ${item.name} (${item.variant}) — $${lt.toFixed(2)}`);
         });
-        lines.push("-----------------------------------");
-        lines.push(`TOTAL: $${total.toFixed(2)}`);
+        lines.push("-----------------------------------", `TOTAL: $${total.toFixed(2)}`);
         orderText.value = lines.join("\n");
       }
       orderModal.classList.add("open");
     });
-
     document.getElementById("orderClose").addEventListener("click", () => orderModal.classList.remove("open"));
     orderModal.addEventListener("click", (e) => { if (e.target === orderModal) orderModal.classList.remove("open"); });
-
     document.getElementById("copyOrderBtn").addEventListener("click", async () => {
-      try {
-        await navigator.clipboard.writeText(orderText.value);
-        copyStatus.textContent = "Copied!";
-      } catch (e) {
-        orderText.select();
-        document.execCommand("copy");
-        copyStatus.textContent = "Copied!";
-      }
+      try { await navigator.clipboard.writeText(orderText.value); }
+      catch (e) { orderText.select(); document.execCommand("copy"); }
+      copyStatus.textContent = "Copied!";
     });
 
     renderBag();
